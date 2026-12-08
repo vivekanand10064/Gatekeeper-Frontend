@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateKeeper | Route Analytics</title>
+
+    <link rel="stylesheet" href="/analytics/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="/analytics/js/app/route-main.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            Gate<span>Keeper</span>
+        </div>
+
+        <nav>
+            <a href="/analytics/analytics-dashboard.html" class="nav-item">← Back to Dashboard</a>
+            <a href="#route-overview" class="nav-item active">Route Overview</a>
+            <a href="#route-activity" class="nav-item">Request Activity</a>
+            <a href="#route-requests" class="nav-item">Recent Requests</a>
+        </nav>
+    </aside>
+
+    <main class="main" id="mainContent">
+
+        <header class="header">
+            <div class="header-left">
+                <button id="sidebarToggleButton" class="sidebar-toggle" type="button"
+                    aria-label="Collapse sidebar" title="Toggle sidebar">
+                    <span id="sidebarToggleIcon">☰</span>
+                </button>
+
+                <div class="header-title">
+                    <h1 id="routePageTitle">Route Analytics</h1>
+                    <p id="routePageSubtitle">Detailed usage and health for this route</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="status">Analytics Service</div>
+
+                <button id="themeToggleButton" class="theme-toggle" type="button"
+                    aria-label="Switch to dark mode" title="Switch theme">
+                    <span id="themeToggleIcon">🌙</span>
+                    <span id="themeToggleText">Dark mode</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Date Range Filter -->
+        <section class="date-filter-panel">
+            <div class="date-filter-heading">
+                <div>
+                    <h3>Date Range</h3>
+                    <p>Filter this route's analytics by selected period</p>
+                </div>
+            </div>
+
+            <div class="date-filter-controls">
+                <div class="filter-group">
+                    <label for="dateRangeSelect">Select Period</label>
+                    <select id="dateRangeSelect">
+                        <option value="all" selected>All Time</option>
+                        <option value="today">Today</option>
+                        <option value="7days">Last 7 Days</option>
+                        <option value="30days">Last 30 Days</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+
+                <button type="button" id="exportCsvButton" class="export-csv-button">
+                    <span>↓</span> Export CSV
+                </button>
+
+                <div class="custom-date-fields" id="customDateFields" hidden>
+                    <div class="filter-group">
+                        <label for="startDateInput">Start Date</label>
+                        <input type="date" id="startDateInput">
+                    </div>
+                    <div class="filter-group">
+                        <label for="endDateInput">End Date</label>
+                        <input type="date" id="endDateInput">
+                    </div>
+                </div>
+
+                <button type="button" id="applyDateFilterButton" class="apply-filter-button">
+                    Apply Filter
+                </button>
+            </div>
+        </section>
+
+        <!-- Route Overview -->
+        <section class="panel route-inspector-panel" id="route-overview">
+            <div class="section-heading route-inspector-heading">
+                <div>
+                    <h3 id="routeSectionHeading">Route Insights</h3>
+                    <p>Usage, reliability and request activity for this route</p>
+                </div>
+            </div>
+
+            <div class="route-detail-cards">
+                <div class="route-detail-card">
+                    <span>Total Requests</span>
+                    <strong id="selectedRouteTotal">--</strong>
+                </div>
+                <div class="route-detail-card">
+                    <span>Successful</span>
+                    <strong class="success" id="selectedRouteSuccess">--</strong>
+                </div>
+                <div class="route-detail-card">
+                    <span>Failed</span>
+                    <strong class="failure" id="selectedRouteFailed">--</strong>
+                </div>
+                <div class="route-detail-card">
+                    <span>Avg. Response</span>
+                    <strong id="selectedRouteLatency">--</strong>
+                </div>
+                <div class="route-detail-card">
+                    <span>Error Rate</span>
+                    <strong id="selectedRouteErrorRate">--</strong>
+                </div>
+                <div class="route-detail-card">
+                    <span>Traffic Share</span>
+                    <strong id="selectedRouteTrafficShare">--</strong>
+                </div>
+            </div>
+
+            <div class="route-detail-status-row">
+                <span>Route health</span>
+                <span id="selectedRouteHealth" class="health-badge">--</span>
+                <span id="selectedRouteHealthMessage" class="health-details">Loading route health...</span>
+            </div>
+        </section>
+
+        <!-- Request Activity Chart -->
+        <section class="panel route-detail-chart-panel" id="route-activity">
+            <div class="section-heading">
+                <div>
+                    <h3>Request Activity</h3>
+                    <p>Daily requests for this route in the chosen date range</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="routeDetailChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Recent Requests -->
+        <section class="panel" id="route-requests" style="margin-top: 25px;">
+            <h3 class="route-recent-heading">Recent requests for this route</h3>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Request Path</th>
+                            <th>Status</th>
+                            <th>Response Time</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="selectedRouteRequestTable">
+                        <tr><td colspan="5" class="empty">Loading requests...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

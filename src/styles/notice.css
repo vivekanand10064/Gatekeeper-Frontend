@@ -1,0 +1,5 @@
+.notice-page { flex: 1; display: grid; place-items: center; padding: 24px; background: #f4f2e9; color: #17221d; }
+.notice-page section { max-width: 520px; padding: 30px; border: 1px solid #d9ddd3; border-radius: 14px; background: #fffef9; }
+.notice-page h1 { margin: 0 0 10px; font-size: 24px; }
+.notice-page p { color: #66736c; line-height: 1.6; }
+.notice-page button { padding: 10px 14px; border: 0; border-radius: 8px; background: #c7f36b; color: #142014; font-weight: 700; cursor: pointer; }

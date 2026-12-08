@@ -1,0 +1,4 @@
+/* Global styles for the React shell. Import order matters: base, then layout, then page styles. */
+@import './base.css';
+@import './layout.css';
+@import './notice.css';

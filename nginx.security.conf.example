@@ -1,0 +1,48 @@
+# Production Reverse-Proxy Configuration Example for GateKeeper-Frontend
+# Apply these security headers and upstream routing rules at the edge proxy (Nginx / Ingress).
+
+server {
+    listen 443 ssl http2;
+    server_name gatekeeper.example.com;
+
+    # TLS configuration (replace with your production certificates)
+    ssl_certificate     /etc/ssl/certs/gatekeeper.crt;
+    ssl_certificate_key /etc/ssl/private/gatekeeper.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Security Headers
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" always;
+
+    # Analytics Service (Spring Boot port 8082)
+    location /api/analytics/ {
+        proxy_pass http://127.0.0.1:8082;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # API Management Service (Spring Boot port 8081)
+    location /api/ {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # SPA fallback for React routes (/analytics, etc.)
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
